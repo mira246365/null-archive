@@ -196,6 +196,7 @@ document.getElementById("terminalForm").onsubmit=e=>{
  out.textContent+="\n\nvisitor@null:~$ "+c;
  let answer="";
  if(c==="HELP")answer="КОМАНДЫ:\nHELP — список команд\nSTATUS — состояние архива\nLIST — список записей\nWHOAMI — профиль посетителя\nEND — завершить сеанс";
+ else if(c==="MIRA")answer="MIRA // ЛИЧНАЯ ЗАПИСЬ\n\nЕсли ты читаешь это, значит архив всё ещё работает.\n\nЯ оставила запись не в том месте.\nИщи там, где заканчивается список.\n\nНе доверяй первой версии.";
  else if(c==="STATUS")answer="АРХИВ: ЧАСТИЧНЫЙ ДОСТУП\nЗАПИСЕЙ: 07\nЗАКРЫТО: 01\nВНЕШНЕЕ ПОДКЛЮЧЕНИЕ: НЕТ";
  else if(c==="LIST")answer=records.map(r=>r[1]+" ["+r[2]+"]").join("\n");
  else if(c==="WHOAMI")answer="ПОСЕТИТЕЛЬ: НЕ ЗАРЕГИСТРИРОВАН\nСЕАНС: ЛОКАЛЬНЫЙ";

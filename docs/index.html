@@ -127,12 +127,18 @@ records.forEach(r=>{
  b.onclick=()=>openRecord(r);
  files.appendChild(b);
 });
+
 function openRecord(r){
  document.getElementById("modalTitle").textContent=r[1];
  document.getElementById("modalText").textContent=r[3];
  document.getElementById("modal").classList.add("show");
 }
-function closeModal(){document.getElementById("modal").classList.remove("show");}
+
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+}
+
+let archiveVerified=false;
 
 document.getElementById("terminalForm").onsubmit=e=>{
  e.preventDefault();
@@ -140,15 +146,44 @@ document.getElementById("terminalForm").onsubmit=e=>{
  const c=input.value.trim().toUpperCase();
  const out=document.getElementById("output");
  if(!c)return;
+
  out.textContent+="\n\nvisitor@null:~$ "+c;
  let answer="";
- if(c==="HELP")answer="КОМАНДЫ:\nHELP — список команд\nSTATUS — состояние архива\nLIST — список записей\nWHOAMI — профиль посетителя\nMIRA — личная запись MIRA\nEND — завершить сеанс";
- else if(c==="MIRA")answer="MIRA // ЛИЧНАЯ ЗАПИСЬ\n\nЕсли ты читаешь это, значит архив всё ещё работает.\n\nЯ оставила запись не в том месте.\nИщи там, где заканчивается список.\n\nНе доверяй первой версии.";
- else if(c==="STATUS")answer="АРХИВ: ЧАСТИЧНЫЙ ДОСТУП\nЗАПИСЕЙ: 07\nДОСТУПНО: 07\nЗАКРЫТО: 00";
- else if(c==="LIST")answer=records.map(r=>r[1]+" ["+r[2]+"]").join("\n");
- else if(c==="WHOAMI")answer="ПОСЕТИТЕЛЬ: НЕ ЗАРЕГИСТРИРОВАН\nСЕАНС: ЛОКАЛЬНЫЙ";
- else if(c==="END")answer="USER_02 // ВОССТАНОВЛЕННЫЙ КАНАЛ\n\nТы дошёл до конца списка.\nНо конец — это не последняя запись.\n\nПроверь, кто появился после седьмой.\n\nКАНАЛ ЗАКРЫТ.";
- else answer="НЕИЗВЕСТНАЯ КОМАНДА. Введите HELP.";
+
+ if(c==="HELP"){
+  answer="КОМАНДЫ:\nHELP — список команд\nSTATUS — состояние архива\nLIST — список записей\nWHOAMI — профиль посетителя\nMIRA — личная запись MIRA\nEND — завершить сеанс";
+ }
+ else if(c==="MIRA"){
+  answer="MIRA // ЛИЧНАЯ ЗАПИСЬ\n\nЕсли ты читаешь это, значит архив всё ещё работает.\n\nЯ оставила запись не в том месте.\nИщи там, где заканчивается список.\n\nНе доверяй первой версии.";
+ }
+ else if(c==="STATUS"){
+  answer="АРХИВ: ЧАСТИЧНЫЙ ДОСТУП\nЗАПИСЕЙ: 07\nДОСТУПНО: 07\nЗАКРЫТО: 00";
+ }
+ else if(c==="LIST"){
+  answer=records.map(r=>r[1]+" ["+r[2]+"]").join("\n");
+ }
+ else if(c==="WHOAMI"){
+  answer="ПОСЕТИТЕЛЬ: НЕ ЗАРЕГИСТРИРОВАН\nСЕАНС: ЛОКАЛЬНЫЙ";
+ }
+ else if(c==="RECOVERED"){
+  if(archiveVerified){
+   answer="ПОДТВЕРЖДЕНИЕ УЖЕ ПРИНЯТО.\nКАНАЛ ГОТОВ К ВОССТАНОВЛЕНИЮ.";
+  }else{
+   archiveVerified=true;
+   answer="ФРАГМЕНТ ПРИНЯТ.\n\nПРОВЕРКА ПРОЙДЕНА.\n\nКАНАЛ USER_02 ДОСТУПЕН.\nВведите END.";
+  }
+ }
+ else if(c==="END"){
+  if(!archiveVerified){
+   answer="ACCESS DENIED\n\nДля восстановления канала требуется подтверждение из архива.\n\nПРОВЕРКА: НЕ ПРОЙДЕНА.";
+  }else{
+   answer="USER_02 // ВОССТАНОВЛЕННЫЙ КАНАЛ\n\nТы дошёл до конца списка.\nНо конец — это не последняя запись.\n\nПроверь, кто появился после седьмой.\n\nКАНАЛ ЗАКРЫТ.";
+  }
+ }
+ else{
+  answer="НЕИЗВЕСТНАЯ КОМАНДА. Введите HELP.";
+ }
+
  out.textContent+="\n"+answer;
  input.value="";
  out.scrollTop=out.scrollHeight;

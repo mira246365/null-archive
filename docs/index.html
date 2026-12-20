@@ -147,7 +147,7 @@ document.getElementById("terminalForm").onsubmit=e=>{
  else if(c==="STATUS")answer="АРХИВ: ЧАСТИЧНЫЙ ДОСТУП\nЗАПИСЕЙ: 07\nДОСТУПНО: 07\nЗАКРЫТО: 00";
  else if(c==="LIST")answer=records.map(r=>r[1]+" ["+r[2]+"]").join("\n");
  else if(c==="WHOAMI")answer="ПОСЕТИТЕЛЬ: НЕ ЗАРЕГИСТРИРОВАН\nСЕАНС: ЛОКАЛЬНЫЙ";
- else if(c==="END")answer="СЕАНС ЗАВЕРШЁН.";
+ else if(c==="END")answer="USER_02 // ВОССТАНОВЛЕННЫЙ КАНАЛ\n\nТы дошёл до конца списка.\nНо конец — это не последняя запись.\n\nПроверь, кто появился после седьмой.\n\nКАНАЛ ЗАКРЫТ.";
  else answer="НЕИЗВЕСТНАЯ КОМАНДА. Введите HELP.";
  out.textContent+="\n"+answer;
  input.value="";

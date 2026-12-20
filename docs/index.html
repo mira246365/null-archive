@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NULL ARCHIVE — Закрытый архив</title>
+<style>
+:root {
+ --bg:#080b0a;--panel:#101714;--line:#263b30;
+ --green:#9be6b1;--muted:#82958a;--text:#d9e5dd;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Consolas,monospace;
+}
+header{
+ padding:20px 6%;border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;align-items:center;
+ background:#0b100e;position:sticky;top:0;z-index:2;
+}
+.logo{color:var(--green);font-weight:bold;letter-spacing:4px}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:12px}
+nav a:hover{color:var(--green)}
+main{width:min(1050px,90%);margin:auto}
+.hero{padding:85px 0 60px}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.08;margin:20px 0}
+p{color:#a7b7ac;line-height:1.8}
+.status{display:inline-block;border:1px solid #41684e;padding:10px 14px;color:var(--green);font-size:12px}
+.grid{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;margin-bottom:45px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:22px;margin-bottom:18px}
+h2{font-size:14px;color:var(--green);letter-spacing:2px;margin:0 0 20px}
+.file{
+ display:flex;justify-content:space-between;width:100%;
+ padding:15px;margin:8px 0;background:#0b110e;
+ border:1px solid var(--line);color:var(--text);
+ font:inherit;text-align:left;cursor:pointer
+}
+.file:hover{border-color:var(--green);background:#142019}
+.file span:last-child{color:var(--green);font-size:11px}
+.locked{opacity:.5}
+.profile{padding:14px;border:1px solid var(--line);margin:10px 0}
+.profile strong{color:var(--green)}
+.terminal{background:#030605;border:1px solid #31513a;padding:18px}
+#output{white-space:pre-wrap;min-height:130px;color:#a6e2b4;font-size:13px;line-height:1.7}
+form{display:flex;gap:10px;border-top:1px solid #263b30;padding-top:12px}
+input{background:transparent;border:0;outline:0;color:var(--green);font:inherit;flex:1;min-width:0}
+button.run{background:#173323;color:var(--green);border:1px solid #477451;padding:8px 15px;cursor:pointer}
+footer{text-align:center;border-top:1px solid var(--line);padding:28px;color:#66786c;font-size:11px}
+.modal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal.show{display:flex}
+.dialog{background:#0d1712;border:1px solid #5b966d;padding:25px;width:min(650px,100%);max-height:85vh;overflow:auto}
+.dialog h3{color:var(--green)}
+.dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);font:14px/1.8 Consolas,monospace}
+.close{float:right;background:none;border:0;color:#a8b8ac;font-size:24px;cursor:pointer}
+.note{font-size:11px;color:var(--muted)}
+@media(max-width:700px){
+ header{align-items:flex-start;gap:15px;flex-direction:column}
+ nav a{margin:0 12px 0 0}
+ .grid{grid-template-columns:1fr}
+ .hero{padding-top:55px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">NULL ARCHIVE</div>
+ <nav>
+  <a href="#archive">АРХИВ</a>
+  <a href="#profiles">ПРОФИЛИ</a>
+  <a href="#terminal">ТЕРМИНАЛ</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero">
+ <div class="eyebrow">ЦИФРОВОЙ АРХИВ // УЗЕЛ 07</div>
+ <h1>Архив помнит<br>то, чего нет.</h1>
+ <p>
+ Вы подключились к хранилищу старых записей.
+ Часть документов повреждена. Некоторые записи
+ не совпадают с индексом. Причина неизвестна.
+ </p>
+ <div class="status">● СТАТУС СИСТЕМЫ: ЧАСТИЧНЫЙ ДОСТУП</div>
+</section>
+
+<section class="grid">
+ <div class="panel" id="archive">
+  <h2>01 / АРХИВ ДОКУМЕНТОВ</h2>
+  <div id="files"></div>
+  <p class="note">Выберите документ, чтобы открыть его содержимое.</p>
+ </div>
+
+ <div>
+  <div class="panel">
+   <h2>02 / СОСТОЯНИЕ СИСТЕМЫ</h2>
+   <p>Состояние индекса: НЕПОЛНОЕ</p>
+   <p>Количество записей: 07</p>
+   <p>Закрытых записей: 01</p>
+   <p>Последняя проверка: НЕИЗВЕСТНО</p>
+   <p>Оператор: НЕ ОПРЕДЕЛЁН</p>
+  </div>
+
+  <div class="panel" id="profiles">
+   <h2>03 / ПРОФИЛИ</h2>
+   <div class="profile">
+    <strong>USER_01</strong>
+    <p>Бывший участник архива.<br>Статус: НЕАКТИВЕН.</p>
+   </div>
+   <div class="profile">
+    <strong>MIRA</strong>
+    <p>Работала с записями.<br>Статус: НЕИЗВЕСТЕН.</p>
+   </div>
+   <div class="profile">
+    <strong>INDEX</strong>
+    <p>Служебная система.<br>Статус: РАБОТАЕТ.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="terminal">
+ <h2>04 / СИСТЕМНЫЙ ТЕРМИНАЛ</h2>
+ <div class="terminal">
+  <div id="output">NULL ARCHIVE TERMINAL
+Подключение установлено.
+Введите HELP для списка команд.</div>
+  <form id="terminalForm">
+   <span style="color:#9be6b1">visitor@null:~$</span>
+   <input id="command" autocomplete="off" placeholder="Введите команду...">
+   <button class="run">ВВОД</button>
+  </form>
+ </div>
+ <p class="note">Локальный вымышленный терминал. Не подключается к устройству или внешним системам.</p>
+</section>
+</main>
+
+<footer>
+ NULL ARCHIVE // ВЫМЫШЛЕННЫЙ ИНТЕРАКТИВНЫЙ ПРОЕКТ<br>
+ ВСЕ ПЕРСОНАЖИ И СОБЫТИЯ ВЫМЫШЛЕНЫ
+</footer>
+
+<div class="modal" id="modal">
+ <div class="dialog">
+  <button class="close" onclick="closeModal()">×</button>
+  <h3 id="modalTitle"></h3>
+  <pre id="modalText"></pre>
+ </div>
+</div>
+
+<script>
+const records=[
+ ["01","01_read_me.txt","ОТКРЫТ",
+ "NULL ARCHIVE // README\n\nДобро пожаловать в архив.\n\nЭто первая сохранившаяся запись.\nНекоторые документы могут ссылаться друг на друга.\n\n[ЗДЕСЬ БУДЕТ ТВОЙ ТЕКСТ]"],
+ ["02","02_user01.txt","ОТКРЫТ",
+ "ПРОФИЛЬ: USER_01\nСТАТУС: НЕАКТИВЕН\n\nОписание профиля отсутствует.\n\n[ЗДЕСЬ БУДЕТ ТВОЙ ТЕКСТ]"],
+ ["03","03_room.txt","ОТКРЫТ",
+ "ЗАПИСЬ: ROOM\nТИП: ОПИСАНИЕ\n\nСодержимое записи отсутствует.\n\n[ЗДЕСЬ БУДЕТ ТВОЙ ТЕКСТ]"],
+ ["04","04_messages.txt","ОТКРЫТ",
+ "ЖУРНАЛ СООБЩЕНИЙ\n\n[ЗДЕСЬ БУДЕТ ТВОЙ ТЕКСТ]"],
+ ["05","05_error.log","ОТКРЫТ",
+ "ЖУРНАЛ ОШИБОК\n\nПРЕДУПРЕЖДЕНИЕ: ИНДЕКС НЕ СОВПАДАЕТ С ЗАПИСЬЮ.\nПРЕДУПРЕЖДЕНИЕ: ОБНАРУЖЕН ДУБЛИКАТ.\n\n[ЗДЕСЬ БУДЕТ ТВОЙ ТЕКСТ]"],
+ ["06","06_mira.txt","ОТКРЫТ",
+ "ПРОФИЛЬ: MIRA\nДОСТУП: ОГРАНИЧЕН\n\n[ЗДЕСЬ БУДЕТ ТВОЙ ТЕКСТ]"],
+ ["07","07_unknown.txt","ЗАКРЫТ",
+ "ДОСТУП ЗАПРЕЩЁН.\n\nЭта запись пока недоступна."]
+];
+
+const files=document.getElementById("files");
+records.forEach(r=>{
+ const b=document.createElement("button");
+ b.className="file"+(r[2]==="ЗАКРЫТ"?" locked":"");
+ b.innerHTML="<span>"+r[0]+" / "+r[1]+"</span><span>"+r[2]+"</span>";
+ b.onclick=()=>openRecord(r);
+ files.appendChild(b);
+});
+
+function openRecord(r){
+ document.getElementById("modalTitle").textContent=r[1];
+ document.getElementById("modalText").textContent=r[3];
+ document.getElementById("modal").classList.add("show");
+}
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+}
+
+document.getElementById("terminalForm").onsubmit=e=>{
+ e.preventDefault();
+ const input=document.getElementById("command");
+ const c=input.value.trim().toUpperCase();
+ const out=document.getElementById("output");
+ if(!c)return;
+ out.textContent+="\n\nvisitor@null:~$ "+c;
+ let answer="";
+ if(c==="HELP")answer="КОМАНДЫ:\nHELP — список команд\nSTATUS — состояние архива\nLIST — список записей\nWHOAMI — профиль посетителя\nEND — завершить сеанс";
+ else if(c==="STATUS")answer="АРХИВ: ЧАСТИЧНЫЙ ДОСТУП\nЗАПИСЕЙ: 07\nЗАКРЫТО: 01\nВНЕШНЕЕ ПОДКЛЮЧЕНИЕ: НЕТ";
+ else if(c==="LIST")answer=records.map(r=>r[1]+" ["+r[2]+"]").join("\n");
+ else if(c==="WHOAMI")answer="ПОСЕТИТЕЛЬ: НЕ ЗАРЕГИСТРИРОВАН\nСЕАНС: ЛОКАЛЬНЫЙ";
+ else if(c==="END")answer="СЕАНС ЗАВЕРШЁН. Вы можете закрыть страницу.";
+ else answer="НЕИЗВЕСТНАЯ КОМАНДА. Введите HELP.";
+ out.textContent+="\n"+answer;
+ input.value="";
+ out.scrollTop=out.scrollHeight;
+};
+</script>
+</body>
+</html>

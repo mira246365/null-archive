@@ -26,10 +26,11 @@ h2{font-size:14px;color:#9be6b1;letter-spacing:2px;margin-top:0}
 .profile{padding:13px;border:1px solid #294332;margin:10px 0}
 .profile strong{color:#9be6b1}
 .terminal{background:#030605;border:1px solid #31513a;padding:17px}
-#output{white-space:pre-wrap;min-height:130px;color:#a6e2b4;font-size:13px;line-height:1.7}
-form{display:flex;gap:10px;border-top:1px solid #294332;padding-top:12px}
+#output{white-space:pre-wrap;min-height:180px;max-height:420px;overflow:auto;color:#a6e2b4;font-size:13px;line-height:1.7}
+form{display:flex;gap:10px;border-top:1px solid #294332;padding-top:12px;flex-wrap:wrap}
 input{background:transparent;border:0;outline:0;color:#9be6b1;font:inherit;flex:1;min-width:0}
 .run{background:#173323;color:#9be6b1;border:1px solid #477451;padding:8px 14px;cursor:pointer}
+.run:hover{background:#244a32}
 footer{text-align:center;border-top:1px solid #294332;padding:25px;color:#66786c;font-size:11px}
 .modal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:20px;z-index:5}
 .modal.show{display:flex}
@@ -133,25 +134,63 @@ function openRecord(r){
  document.getElementById("modalText").textContent=r[3];
  document.getElementById("modal").classList.add("show");
 }
-
 function closeModal(){
  document.getElementById("modal").classList.remove("show");
 }
 
 let archiveVerified=false;
+let searchMode=false;
+let hiddenUnlocked=false;
+let hiddenQuestion=false;
+
+const out=document.getElementById("output");
+const input=document.getElementById("command");
+
+function printAnswer(answer){
+ out.textContent+="\n"+answer;
+ out.scrollTop=out.scrollHeight;
+}
 
 document.getElementById("terminalForm").onsubmit=e=>{
  e.preventDefault();
- const input=document.getElementById("command");
  const c=input.value.trim().toUpperCase();
- const out=document.getElementById("output");
  if(!c)return;
 
  out.textContent+="\n\nvisitor@null:~$ "+c;
  let answer="";
 
- if(c==="HELP"){
-  answer="КОМАНДЫ:\nHELP — список команд\nSTATUS — состояние архива\nLIST — список записей\nWHOAMI — профиль посетителя\nMIRA — личная запись MIRA\nEND — завершить сеанс";
+ if(hiddenUnlocked && c==="OPEN"){
+  answer="USER_02 // PRIVATE CHANNEL\n\nТы нашёл меня.\n\nНо есть проблема.\nЯ не создавал эту запись.\n\nКто-то сохранил её от моего имени.\n\nПроверь автора.";
+ }
+ else if(hiddenUnlocked){
+  answer="КАНАЛ USER_02 ОЖИДАЕТ.\nВведите OPEN для чтения записи.";
+ }
+ else if(hiddenQuestion){
+  if(c==="USER_02"){
+   hiddenQuestion=false;
+   hiddenUnlocked=true;
+   answer="ЛИЧНОСТЬ ПОДТВЕРЖДЕНА.\n\nСКРЫТАЯ ЗАПИСЬ ОБНАРУЖЕНА.\n\nКанал USER_02 восстановлен.\nВведите OPEN для чтения.";
+  }else{
+   answer="ОТКАЗАНО.\nЛичность не совпадает.\nПопробуйте ещё раз.";
+  }
+ }
+ else if(searchMode && c==="THE_LAST_COPY"){
+  searchMode=false;
+  answer="ПОИСК ЗАВЕРШЁН.\n\nРЕЗУЛЬТАТ: 1\n\nЗАПИСЬ НЕ НАЙДЕНА.\nНО ОБНАРУЖЕН СЛЕД.\n\nLOCATION: /hidden/08\n\nДля продолжения введите:\nACCESS /hidden/08";
+ }
+ else if(searchMode){
+  answer="СОВПАДЕНИЙ НЕТ.\nВведите название записи.";
+ }
+ else if(c==="HELP"){
+  answer="ДОСТУПНЫЕ КОМАНДЫ:\nHELP — список команд\nSTATUS — состояние архива\nLIST — список записей\nWHOAMI — профиль посетителя\nMIRA — личная запись MIRA\nSEARCH — поиск по архиву\nRECOVERED — подтверждение восстановления\nEND — завершить сеанс";
+ }
+ else if(c==="SEARCH"){
+  searchMode=true;
+  answer="SEARCH MODE // АКТИВИРОВАН\n\nВведите название искомой записи:";
+ }
+ else if(c==="ACCESS /HIDDEN/08"){
+  hiddenQuestion=true;
+  answer="ACCESS DENIED\n\nПРОВЕРКА ЛИЧНОСТИ:\n\nЯ существую в архиве,\nно отсутствую в его списке.\n\nКТО Я?";
  }
  else if(c==="MIRA"){
   answer="MIRA // ЛИЧНАЯ ЗАПИСЬ\n\nЕсли ты читаешь это, значит архив всё ещё работает.\n\nЯ оставила запись не в том месте.\nИщи там, где заканчивается список.\n\nНе доверяй первой версии.";
@@ -184,9 +223,9 @@ document.getElementById("terminalForm").onsubmit=e=>{
   answer="НЕИЗВЕСТНАЯ КОМАНДА. Введите HELP.";
  }
 
- out.textContent+="\n"+answer;
+ printAnswer(answer);
  input.value="";
- out.scrollTop=out.scrollHeight;
+ input.focus();
 };
 </script>
 </body>
